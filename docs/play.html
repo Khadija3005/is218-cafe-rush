@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Café Rush | Play</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7efe2;color:#38251d;font:1rem/1.55 system-ui,sans-serif}main{max-width:680px;margin:0 auto;padding:2rem 1rem}h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(2.5rem,10vw,4.5rem);margin:.8rem 0}a{color:#704025}.card{background:#fffaf1;border:1px solid #dec9b4;border-radius:18px;padding:clamp(1rem,4vw,2rem);margin-top:1.5rem}button{font:inherit;font-weight:700;color:white;background:#66412e;border:0;border-radius:8px;padding:.75rem 1rem;cursor:pointer}.choices{display:grid;gap:.5rem;margin:1rem 0}.choices label{background:#f3e8d8;padding:.65rem;border-radius:8px;cursor:pointer}input{accent-color:#66412e}fieldset{border:0;padding:0;margin:0}summary{cursor:pointer}small{color:#654731}:focus-visible{outline:3px solid #9c4b28;outline-offset:4px}
+</style>
+</head>
+<body><main>
+<a href="./#integrated-build">← Integrated Build</a>
+<h1>Café Rush</h1>
+<p>Make five drinks. Each correct recipe earns 20 points.</p>
+<p><small>Browser demo for reviewing the game. Play history stays in this browser. Use the downloadable Flask build for private accounts and server-side scores.</small></p>
+<section class="card" aria-label="Game">
+<p id="status" role="status"></p>
+<div id="game"></div>
+</section>
+<section class="card"><h2>Demo history</h2><ul id="history"></ul></section>
+</main>
+<script>
+const recipes = {Espresso:['Espresso'],Latte:['Espresso','Milk'],Mocha:['Espresso','Milk','Chocolate']};
+const orders = ['Espresso','Latte','Mocha','Latte','Mocha'];
+const ingredients = ['Espresso','Milk','Chocolate'];
+const game = document.querySelector('#game');
+const status = document.querySelector('#status');
+const history = document.querySelector('#history');
+let results = [];
+try {
+  const stored = JSON.parse(localStorage.getItem('cafe-rush-demo-history') || '[]');
+  if (Array.isArray(stored)) results = stored.filter(score => Number.isInteger(score) && score >= 0 && score <= 100);
+} catch {}
+let step = 0;
+let score = 0;
+function renderHistory() {
+  history.replaceChildren();
+  for (const value of results.slice(0,10)) {
+    const row = document.createElement('li');
+    row.textContent = value + ' / 100';
+    history.append(row);
+  }
+  if (!results.length) {
+    const row = document.createElement('li');
+    row.textContent = 'No completed rounds yet.';
+    history.append(row);
+  }
+}
+function renderOrder() {
+  const drink = orders[step];
+  game.innerHTML = '<p>Order '+(step+1)+' of '+orders.length+' · '+score+' points</p><h2 tabindex="-1">'+drink+'</h2><details><summary>Recipe card</summary><ul>'+Object.entries(recipes).map(([name,items])=>'<li>'+name+' — '+items.join(', ')+'</li>').join('')+'</ul></details><form><fieldset><legend>Choose ingredients</legend><div class="choices">'+ingredients.map(item=>'<label><input type="checkbox" name="ingredient" value="'+item+'"> '+item+'</label>').join('')+'</div></fieldset><button>Serve drink</button></form>';
+  game.querySelector('h2').focus();
+  game.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    const selection = new FormData(event.currentTarget).getAll('ingredient');
+    const recipe = recipes[drink];
+    const correct = selection.length === recipe.length && recipe.every(item => selection.includes(item));
+    score += correct ? 20 : 0;
+    status.textContent = correct ? 'Correct drink. +20 points.' : 'Incorrect recipe. +0 points.';
+    step += 1;
+    if (step < orders.length) return renderOrder();
+    results.unshift(score);
+    let saved = true;
+    try { localStorage.setItem('cafe-rush-demo-history', JSON.stringify(results.slice(0,10))); } catch { saved = false; }
+    renderHistory();
+    game.innerHTML = '<h2 tabindex="-1">Round complete · '+score+'/100</h2><p>'+(saved?'Score saved to demo history.':'Score is available until this page closes.')+'</p><button type="button">Play again</button>';
+    game.querySelector('h2').focus();
+    game.querySelector('button').addEventListener('click', start);
+  });
+}
+function start() {
+  step = 0;
+  score = 0;
+  status.textContent = '';
+  renderOrder();
+}
+game.innerHTML = '<button type="button">Start round</button>';
+game.querySelector('button').addEventListener('click', start);
+renderHistory();
+</script>
+</body></html>

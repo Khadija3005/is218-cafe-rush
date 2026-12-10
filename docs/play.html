@@ -19,13 +19,14 @@ a{color:#633d28} :focus-visible{outline:3px solid #bc6f27;outline-offset:3px}
 .shell{max-width:106rem;margin:auto;padding:clamp(.45rem,1vw,.9rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(16.5rem,22rem);gap:.85rem;align-items:stretch}
 .floor{position:relative;min-width:0;min-height:min(41rem,calc(100dvh - 5rem));border:2px solid #b68054;border-radius:1.15rem;overflow:hidden;background:#7a4c33;isolation:isolate}
 .scene,.labels,.overlay{position:absolute;inset:0}.scene canvas{display:block;width:100%;height:100%;touch-action:none}
-.labels{pointer-events:none;overflow:hidden}.station-label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;border:1px solid #b5825f;background:#fff3dce8;color:#4a2d1d;font-weight:800;font-size:clamp(.57rem,1vw,.82rem);padding:.14rem .35rem;border-radius:.35rem;box-shadow:0 2px 4px #38231655}
-.station-label.next{outline:2px solid #abc479;background:#eff6cf}.station-label.near{border-color:#fff4d1;background:#516039;color:#fff8e4;z-index:1}
+.labels{pointer-events:none;overflow:hidden}.labels button{pointer-events:auto;min-height:30px;cursor:pointer}.labels button:focus-visible{z-index:3}.station-label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;border:1px solid #b5825f;background:#fff3dce8;color:#4a2d1d;font-weight:800;font-size:clamp(.57rem,1vw,.82rem);padding:.14rem .35rem;border-radius:.35rem;box-shadow:0 2px 4px #38231655}
+.station-label.next,.station-label.next.near{outline:3px solid #d4e79c;background:#f4f9d8;color:#34421c;z-index:2}.station-label.near{border-color:#fff4d1;background:#516039;color:#fff8e4;z-index:1}
 .floor-hud{position:absolute;top:.65rem;left:.65rem;display:flex;gap:.8rem;align-items:center;background:#48291dec;color:#fff3d8;padding:.4rem .65rem;border:1px solid #b88355;border-radius:.6rem;font-weight:750;font-variant-numeric:tabular-nums}.star{color:#ffbf58}
 .speech,.feedback{position:absolute;background:#fff3dc;border:2px solid #ba895b;padding:.45rem .72rem;border-radius:.72rem;font-weight:750;box-shadow:0 3px 10px #37201549}
-.speech{top:3.2rem;right:.65rem;max-width:min(70%,21rem);font-family:Georgia,serif}.speech:after{content:"";position:absolute;width:.55rem;height:.55rem;right:1.5rem;bottom:-.38rem;transform:rotate(45deg);background:#fff3dc;border:solid #ba895b;border-width:0 2px 2px 0}
+.speech{top:3.2rem;right:clamp(.65rem,10%,8rem);max-width:min(70%,21rem);font-family:Georgia,serif}.speech:after{content:"";position:absolute;width:.55rem;height:.55rem;right:1.5rem;bottom:-.38rem;transform:rotate(45deg);background:#fff3dc;border:solid #ba895b;border-width:0 2px 2px 0}
 .feedback{bottom:.7rem;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;text-align:center}
 .ticket,.history{background:var(--cream);border:2px solid #c49668;border-radius:1.05rem;padding:clamp(.75rem,1.45vw,1.2rem)}
+.ticket-settings{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}.ticket-settings button{font-size:.85rem;min-height:44px}#hints[aria-pressed=false],#mute[aria-pressed=true]{background:#75543e}.step-progress{display:block;width:100%;height:.55rem;accent-color:#52633b;margin-bottom:.7rem}.ticket-feedback{margin-top:.55rem;min-height:2.7em;font-size:.89rem;font-weight:700;color:#65442d}.result-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:.85rem;margin:.8rem 0}.result-stats div{display:grid;gap:.12rem}.result-stats dt{font-size:.78rem}.result-stats dd{margin:0;font-size:1.25rem;font-weight:800}.personal-best{color:#416331;font-weight:800}
 .ticket{display:flex;flex-direction:column;min-width:0}.ticket-top{display:flex;justify-content:space-between;color:#6c4a35;border-bottom:1px solid #d1a982;padding-bottom:.55rem;font-size:.74rem;font-weight:800;letter-spacing:.11em}
 .ticket-heading{display:flex;align-items:center;gap:.65rem;margin:.7rem 0}.ticket-icon{display:grid;place-items:center;width:3rem;height:3rem;flex:none;background:#f4d9b8;border-radius:.65rem;font-size:1.55rem}.ticket h1{font-size:1.1rem;color:#775238}.ticket h2{margin-top:.18rem;font-size:clamp(1.45rem,2.35vw,2.05rem)}
 .recipe{list-style:none;display:grid;gap:.36rem;margin:0 0 .7rem;padding:0}.recipe li{display:grid;grid-template-columns:1.35rem 1fr;gap:.3rem;align-items:center;border:1px solid #d9ba96;background:var(--paper);border-radius:.55rem;padding:.42rem .5rem;font-size:.91rem;font-weight:680}
@@ -38,11 +39,18 @@ a{color:#633d28} :focus-visible{outline:3px solid #bc6f27;outline-offset:3px}
 .history{grid-column:1/-1}.history h2{margin-bottom:.4rem}
 @media(max-width:850px),(pointer:coarse){
  .directions{display:grid;grid-template-columns:repeat(3,2.65rem);grid-template-rows:repeat(2,2.22rem);gap:.22rem;touch-action:none}
- .directions button{padding:0;font-size:1.2rem;touch-action:none}.directions button:first-child{grid-column:2}.directions button:nth-child(2){grid-column:1;grid-row:2}
+ .directions button{padding:0;font-size:1.2rem;touch-action:none}.directions button:first-child{grid-column:2}.directions button:nth-child(2){grid-column:1;grid-row:2}.directions button:nth-child(3){grid-column:2;grid-row:2}.directions button:nth-child(4){grid-column:3;grid-row:2}
  .controls{grid-template-columns:auto 1fr;align-items:center}.keys{display:none}
 }
 @media(max-width:700px){.shell{grid-template-columns:1fr;gap:.45rem}.floor{min-height:clamp(19rem,70vw,28rem)}.speech{font-size:.85rem}.ticket-heading{margin:.43rem 0}.recipe li{padding:.28rem .4rem}.controls{position:sticky;bottom:0;background:var(--cream);z-index:2}.ticket-top{padding-bottom:.35rem}}
-@media(max-width:380px){nav a{padding:.4rem;font-size:.72rem}.brand{font-size:1.35rem}.station-label{font-size:.51rem}.speech{max-width:58%}}
+@media(max-width:700px){
+ .bar{padding:.5rem .7rem}.brand{font-size:clamp(1.15rem,5.2vw,1.6rem);white-space:nowrap}nav{gap:.27rem}nav a{font-size:.72rem;padding:.52rem .46rem}
+ .ticket{grid-row:1}.floor{min-height:clamp(21rem,85vw,30rem)}.ticket-feedback:empty{min-height:0}.ticket-settings{margin-top:.5rem}
+ .labels button{min-height:34px;padding:.15rem .25rem;font-size:.65rem}.labels button[data-short]{font-size:0}.labels button[data-short]::after{content:attr(data-short);font-size:.65rem}
+ .speech{top:.65rem;right:.55rem;max-width:calc(100% - 10.9rem);font-size:.78rem;padding:.32rem .45rem}.floor-hud{gap:.4rem;font-size:.78rem}
+ .ticket-heading h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(max-width:350px){nav a{font-size:.65rem;padding:.48rem .32rem}.speech{max-width:calc(100% - 9.2rem)}.floor-hud{gap:.3rem;padding:.35rem .45rem}}
 
 </style>
 </head>
@@ -54,21 +62,22 @@ a{color:#633d28} :focus-visible{outline:3px solid #bc6f27;outline-offset:3px}
 <main class="shell">
   <section id="floor" class="floor" aria-label="3D café">
     <div id="scene" class="scene"></div>
-    <div id="labels" class="labels" aria-hidden="true"></div>
+    <div id="labels" class="labels"></div>
     <div class="floor-hud"><span id="order-count">Order 1 / 5</span><span><span class="star" aria-hidden="true">★</span> <strong id="score">0</strong> pts</span></div>
     <p class="speech" id="speech" aria-live="polite"></p>
-    <p class="feedback" id="feedback" role="status" hidden></p>
+    <p class="feedback" id="feedback" aria-hidden="true" hidden></p>
     <div class="overlay" id="welcome">
       <section class="sheet"><h1>Loading the café</h1><p role="status">Preparing the 3D scene…</p><button id="start" disabled>Start shift</button></section>
     </div>
     <div class="overlay" id="finished" hidden>
-      <section class="sheet"><h1 tabindex="-1">Shift complete</h1><p class="total" id="total"></p><p id="save-note"></p><div class="result-actions"><button id="again">Play again</button><a class="button" id="final-scores" href="#scores">View saved scores</a></div></section>
+      <section class="sheet"><h1 tabindex="-1">Shift complete</h1><dl class="result-stats"><div><dt>Orders completed</dt><dd id="completed"></dd></div><div><dt>Accuracy</dt><dd id="accuracy"></dd></div><div><dt>Final score</dt><dd id="total"></dd></div></dl><p class="personal-best" id="personal-best" hidden>New Personal Best</p><p id="save-note"></p><div class="result-actions"><button id="again">Play again</button><a class="button" id="final-scores" href="#scores">View saved scores</a></div></section>
     </div>
   </section>
   <aside class="ticket" aria-labelledby="ticket-heading">
     <div class="ticket-top"><span>ORDER TICKET</span><span id="ticket-number"></span></div>
     <div class="ticket-heading"><span class="ticket-icon" id="ticket-icon" aria-hidden="true">☕</span><div><h1 id="ticket-heading">Current order</h1><h2 id="item"></h2></div></div>
-    <ol class="recipe" id="steps"></ol>
+    <progress class="step-progress" id="step-progress" aria-label="Recipe progress" hidden></progress>
+    <ol class="recipe" id="steps" aria-live="polite"></ol>
     <p class="carry"><span>Holding</span><strong id="holding">Nothing</strong></p>
     <div class="controls">
       <div class="directions" aria-label="Move">
@@ -80,7 +89,8 @@ a{color:#633d28} :focus-visible{outline:3px solid #bc6f27;outline-offset:3px}
       <button id="action" type="button" disabled>Move to a station</button>
     </div>
     <p class="keys"><kbd>WASD</kbd> or <kbd>↑ ← ↓ →</kbd> to move <span>·</span> <kbd>E</kbd> to interact</p>
-    <p class="hint">Use Discard to start this order over.</p>
+    <p class="ticket-feedback" id="ticket-feedback" role="status"></p>
+    <div class="ticket-settings"><button id="hints" type="button" aria-pressed="true" hidden>Hints on</button><button id="mute" type="button" aria-pressed="false">Sound on</button></div>
   </aside>
   <section class="history" id="scores" hidden>
     <h2>Demo scores</h2>
@@ -90,6 +100,109 @@ a{color:#633d28} :focus-visible{outline:3px solid #bc6f27;outline-offset:3px}
   </section>
 </main>
 <noscript><p>Enable JavaScript to play Café Rush.</p></noscript>
+<script type="application/json" id="menu-data">
+[
+  {
+    "id": "iced",
+    "name": "Iced Latte",
+    "vessel": "cold",
+    "steps": [
+      [
+        "cups",
+        "Pick up a cold cup"
+      ],
+      [
+        "ice",
+        "Add ice"
+      ],
+      [
+        "espresso",
+        "Brew espresso"
+      ],
+      [
+        "milk",
+        "Add cold milk"
+      ]
+    ]
+  },
+  {
+    "id": "espresso",
+    "name": "Espresso",
+    "vessel": "cup",
+    "steps": [
+      [
+        "cups",
+        "Pick up a cup"
+      ],
+      [
+        "espresso",
+        "Brew espresso"
+      ]
+    ]
+  },
+  {
+    "id": "latte",
+    "name": "Hot Latte",
+    "vessel": "cup",
+    "steps": [
+      [
+        "cups",
+        "Pick up a cup"
+      ],
+      [
+        "espresso",
+        "Brew espresso"
+      ],
+      [
+        "steam",
+        "Steam milk"
+      ]
+    ]
+  },
+  {
+    "id": "mocha",
+    "name": "Hot Mocha",
+    "vessel": "cup",
+    "steps": [
+      [
+        "cups",
+        "Pick up a cup"
+      ],
+      [
+        "chocolate",
+        "Add chocolate"
+      ],
+      [
+        "espresso",
+        "Brew espresso"
+      ],
+      [
+        "steam",
+        "Steam milk"
+      ]
+    ]
+  },
+  {
+    "id": "croissant",
+    "name": "Croissant",
+    "vessel": "plate",
+    "steps": [
+      [
+        "cups",
+        "Pick up a plate"
+      ],
+      [
+        "pastry",
+        "Pick up a croissant"
+      ],
+      [
+        "oven",
+        "Warm it"
+      ]
+    ]
+  }
+]
+</script>
 <script>
 (function(){
 /*
@@ -127,9 +240,16 @@ const t="170",e={LEFT:0,MIDDLE:1,RIGHT:2,ROTATE:0,DOLLY:1,PAN:2},n={ROTATE:0,PAN
 return {ACESFilmicToneMapping:et,AddEquation:y,AddOperation:J,AdditiveAnimationBlendMode:ze,AdditiveBlending:g,AgXToneMapping:it,AlphaFormat:Bt,AlwaysCompare:Tn,AlwaysDepth:V,AlwaysStencilFunc:gn,AmbientLight:fp,AnimationAction:rm,AnimationClip:zd,AnimationLoader:Yd,AnimationMixer:am,AnimationObjectGroup:im,AnimationUtils:Ed,ArcCurve:Wh,ArrayCamera:Xl,ArrowHelper:Qm,AttachedBindMode:st,Audio:Hp,AudioAnalyser:Yp,AudioContext:Cp,AudioListener:Vp,AudioLoader:Ip,AxesHelper:tf,BackSide:d,BasicDepthPacking:Ge,BasicShadowMap:o,BatchedMesh:mh,Bone:Fc,BooleanKeyframeTrack:Ld,Box2:ym,Box3:Li,Box3Helper:Ym,BoxGeometry:ks,BoxHelper:qm,BufferAttribute:cs,BufferGeometry:Es,BufferGeometryLoader:Sp,ByteType:At,Cache:Vd,Camera:js,CameraHelper:Wm,CanvasTexture:Vh,CapsuleGeometry:uu,CatmullRomCurve3:Jh,CineonToneMapping:tt,CircleGeometry:du,ClampToEdgeWrapping:mt,Clock:Np,Color:Kr,ColorKeyframeTrack:Ud,ColorManagement:ai,CompressedArrayTexture:zh,CompressedCubeTexture:kh,CompressedTexture:Bh,CompressedTextureLoader:Zd,ConeGeometry:mu,ConstantAlphaFactor:B,ConstantColorFactor:O,Controls:nf,CubeCamera:$s,CubeReflectionMapping:lt,CubeRefractionMapping:ct,CubeTexture:Qs,CubeTextureLoader:Kd,CubeUVReflectionMapping:dt,CubicBezierCurve:tu,CubicBezierCurve3:eu,CubicInterpolant:Rd,CullFaceBack:r,CullFaceFront:s,CullFaceFrontBack:a,CullFaceNone:i,Curve:Hh,CurvePath:lu,CustomBlending:x,CustomToneMapping:nt,CylinderGeometry:pu,Cylindrical:vm,Data3DTexture:Ei,DataArrayTexture:Ti,DataTexture:Bc,DataTextureLoader:$d,DataUtils:as,DecrementStencilOp:sn,DecrementWrapStencilOp:on,DefaultLoadingManager:Gd,DepthFormat:Gt,DepthStencilFormat:Wt,DepthTexture:Ya,DetachedBindMode:at,DirectionalLight:mp,DirectionalLightHelper:Vm,DiscreteInterpolant:Id,DodecahedronGeometry:gu,DoubleSide:p,DstAlphaFactor:P,DstColorFactor:U,DynamicCopyUsage:Ln,DynamicDrawUsage:En,DynamicReadUsage:Cn,EdgesGeometry:Mu,EllipseCurve:Gh,EqualCompare:xn,EqualDepth:W,EqualStencilFunc:un,EquirectangularReflectionMapping:ht,EquirectangularRefractionMapping:ut,Euler:fr,EventDispatcher:Bn,ExtrudeGeometry:Ku,FileLoader:qd,Float16BufferAttribute:vs,Float32BufferAttribute:_s,FloatType:Lt,Fog:ic,FogExp2:nc,FramebufferTexture:Fh,FrontSide:u,Frustum:oa,GLBufferAttribute:um,GLSL1:Dn,GLSL3:Nn,GreaterCompare:Mn,GreaterDepth:j,GreaterEqualCompare:bn,GreaterEqualDepth:X,GreaterEqualStencilFunc:fn,GreaterStencilFunc:pn,GridHelper:Om,Group:jl,HalfFloatType:Ut,HemisphereLight:ep,HemisphereLightHelper:Nm,IcosahedronGeometry:Qu,ImageBitmapLoader:Ap,ImageLoader:Jd,ImageUtils:fi,IncrementStencilOp:rn,IncrementWrapStencilOp:an,InstancedBufferAttribute:Hc,InstancedBufferGeometry:Mp,InstancedInterleavedBuffer:hm,InstancedMesh:Jc,Int16BufferAttribute:ps,Int32BufferAttribute:fs,Int8BufferAttribute:hs,IntType:It,InterleavedBuffer:sc,InterleavedBufferAttribute:oc,Interpolant:Ad,InterpolateDiscrete:Le,InterpolateLinear:Ue,InterpolateSmooth:De,InvertStencilOp:ln,KeepStencilOp:en,KeyframeTrack:Pd,LOD:Ec,LatheGeometry:hu,Layers:gr,LessCompare:_n,LessDepth:H,LessEqualCompare:yn,LessEqualDepth:G,LessEqualStencilFunc:dn,LessStencilFunc:hn,Light:tp,LightProbe:_p,Line:bh,Line3:bm,LineBasicMaterial:fh,LineCurve:nu,LineCurve3:iu,LineDashedMaterial:yd,LineLoop:Rh,LineSegments:Ah,LinearFilter:Mt,LinearInterpolant:Cd,LinearMipMapLinearFilter:wt,LinearMipMapNearestFilter:bt,LinearMipmapLinearFilter:Tt,LinearMipmapNearestFilter:St,LinearSRGBColorSpace:Ke,LinearToneMapping:$,LinearTransfer:$e,Loader:Wd,LoaderUtils:yp,LoadingManager:Hd,LoopOnce:Ce,LoopPingPong:Pe,LoopRepeat:Ie,LuminanceAlphaFormat:Ht,LuminanceFormat:Vt,MOUSE:e,Material:ts,MaterialLoader:xp,MathUtils:Zn,Matrix2:_m,Matrix3:Kn,Matrix4:sr,MaxEquation:T,Mesh:Bs,MeshBasicMaterial:es,MeshDepthMaterial:Ol,MeshDistanceMaterial:Fl,MeshLambertMaterial:_d,MeshMatcapMaterial:xd,MeshNormalMaterial:vd,MeshPhongMaterial:fd,MeshPhysicalMaterial:md,MeshStandardMaterial:pd,MeshToonMaterial:gd,MinEquation:b,MirroredRepeatWrapping:ft,MixOperation:Z,MultiplyBlending:_,MultiplyOperation:Y,NearestFilter:gt,NearestMipMapLinearFilter:yt,NearestMipMapNearestFilter:_t,NearestMipmapLinearFilter:xt,NearestMipmapNearestFilter:vt,NeutralToneMapping:rt,NeverCompare:vn,NeverDepth:k,NeverStencilFunc:cn,NoBlending:m,NoColorSpace:Ze,NoToneMapping:K,NormalAnimationBlendMode:Be,NormalBlending:f,NotEqualCompare:Sn,NotEqualDepth:q,NotEqualStencilFunc:mn,NumberKeyframeTrack:Dd,Object3D:Lr,ObjectLoader:bp,ObjectSpaceNormalMap:Ye,OctahedronGeometry:td,OneFactor:E,OneMinusConstantAlphaFactor:z,OneMinusConstantColorFactor:F,OneMinusDstAlphaFactor:L,OneMinusDstColorFactor:D,OneMinusSrcAlphaFactor:I,OneMinusSrcColorFactor:R,OrthographicCamera:ba,PCFShadowMap:l,PCFSoftShadowMap:c,PMREMGenerator:Na,Path:cu,PerspectiveCamera:Js,Plane:ra,PlaneGeometry:ha,PlaneHelper:Zm,PointLight:dp,PointLightHelper:Pm,Points:Dh,PointsMaterial:Ch,PolarGridHelper:Fm,PolyhedronGeometry:fu,PositionalAudio:qp,PropertyBinding:nm,PropertyMixer:Zp,QuadraticBezierCurve:ru,QuadraticBezierCurve3:su,Quaternion:Ri,QuaternionKeyframeTrack:Od,QuaternionLinearInterpolant:Nd,RED_GREEN_RGTC2_Format:Ae,RED_RGTC1_Format:we,REVISION:t,RGBADepthPacking:We,RGBAFormat:kt,RGBAIntegerFormat:Jt,RGBA_ASTC_10x10_Format:xe,RGBA_ASTC_10x5_Format:ge,RGBA_ASTC_10x6_Format:ve,RGBA_ASTC_10x8_Format:_e,RGBA_ASTC_12x10_Format:ye,RGBA_ASTC_12x12_Format:Me,RGBA_ASTC_4x4_Format:le,RGBA_ASTC_5x4_Format:ce,RGBA_ASTC_5x5_Format:he,RGBA_ASTC_6x5_Format:ue,RGBA_ASTC_6x6_Format:de,RGBA_ASTC_8x5_Format:pe,RGBA_ASTC_8x6_Format:me,RGBA_ASTC_8x8_Format:fe,RGBA_BPTC_Format:Se,RGBA_ETC2_EAC_Format:oe,RGBA_PVRTC_2BPPV1_Format:re,RGBA_PVRTC_4BPPV1_Format:ie,RGBA_S3TC_DXT1_Format:$t,RGBA_S3TC_DXT3_Format:Qt,RGBA_S3TC_DXT5_Format:te,RGBDepthPacking:Xe,RGBFormat:zt,RGBIntegerFormat:Zt,RGB_BPTC_SIGNED_Format:be,RGB_BPTC_UNSIGNED_Format:Te,RGB_ETC1_Format:se,RGB_ETC2_Format:ae,RGB_PVRTC_2BPPV1_Format:ne,RGB_PVRTC_4BPPV1_Format:ee,RGB_S3TC_DXT1_Format:Kt,RGDepthPacking:je,RGFormat:qt,RGIntegerFormat:Yt,RawShaderMaterial:dd,Ray:rr,Raycaster:pm,RectAreaLight:gp,RedFormat:Xt,RedIntegerFormat:jt,ReinhardToneMapping:Q,RenderTarget:Si,RepeatWrapping:pt,ReplaceStencilOp:nn,ReverseSubtractEquation:S,RingGeometry:ed,SIGNED_RED_GREEN_RGTC2_Format:Re,SIGNED_RED_RGTC1_Format:Ee,SRGBColorSpace:Je,SRGBTransfer:Qe,Scene:rc,ShaderChunk:ua,ShaderLib:pa,ShaderMaterial:Xs,ShadowMaterial:ud,Shape:Su,ShapeGeometry:nd,ShapePath:ef,ShapeUtils:Yu,ShortType:Rt,Skeleton:Vc,SkeletonHelper:Cm,SkinnedMesh:Oc,Source:vi,Sphere:Ji,SphereGeometry:id,Spherical:gm,SphericalHarmonics3:vp,SplineCurve:au,SpotLight:op,SpotLightHelper:wm,Sprite:Sc,SpriteMaterial:lc,SrcAlphaFactor:C,SrcAlphaSaturateFactor:N,SrcColorFactor:A,StaticCopyUsage:Pn,StaticDrawUsage:wn,StaticReadUsage:Rn,StereoCamera:Dp,StreamCopyUsage:Un,StreamDrawUsage:An,StreamReadUsage:In,StringKeyframeTrack:Fd,SubtractEquation:M,SubtractiveBlending:v,TOUCH:n,TangentSpaceNormalMap:qe,TetrahedronGeometry:rd,Texture:yi,TextureLoader:Qd,TextureUtils:Hl,TorusGeometry:sd,TorusKnotGeometry:ad,Triangle:jr,TriangleFanDrawMode:He,TriangleStripDrawMode:Ve,TrianglesDrawMode:ke,TubeGeometry:od,UVMapping:ot,Uint16BufferAttribute:ms,Uint32BufferAttribute:gs,Uint8BufferAttribute:us,Uint8ClampedBufferAttribute:ds,Uniform:om,UniformsGroup:cm,UniformsLib:da,UniformsUtils:Ws,UnsignedByteType:Et,UnsignedInt248Type:Ot,UnsignedInt5999Type:Ft,UnsignedIntType:Pt,UnsignedShort4444Type:Dt,UnsignedShort5551Type:Nt,UnsignedShortType:Ct,VSMShadowMap:h,Vector2:Jn,Vector3:Ci,Vector4:Mi,VectorKeyframeTrack:Bd,VideoTexture:Oh,WebGL3DRenderTarget:Ai,WebGLArrayRenderTarget:wi,WebGLCoordinateSystem:On,WebGLCubeRenderTarget:ta,WebGLMultipleRenderTargets:rf,WebGLRenderTarget:bi,WebGLRenderer:ec,WebGLUtils:Wl,WebGPUCoordinateSystem:Fn,WireframeGeometry:ld,WrapAroundEnding:Fe,ZeroCurvatureEnding:Ne,ZeroFactor:w,ZeroSlopeEnding:Oe,ZeroStencilOp:tn,createCanvasElement:ii};})();
 const gameWorld = ((T)=>{
 
+const lineup = [
+  {name:"Maya", greeting:"Hi there!", skin:0xbe7955, shirt:0xb46351, hair:0x361f1d, style:"bun", accessory:"earrings", height:1.01, pants:0x6d4b3b, blush:0xd5866a},
+  {name:"Eli", greeting:"Morning!", skin:0xf0bb98, shirt:0x4f7883, hair:0x8b4d28, style:"side", accessory:"glasses", height:1.045, pants:0x384755, blush:0xe09a84},
+  {name:"Noor", greeting:"Hello! It smells lovely in here.", skin:0xb47756, shirt:0xc29147, hair:0x362423, style:"bob", accessory:"scarf", height:.985, pants:0x5e494d, blush:0xc8876c},
+  {name:"Jules", greeting:"Hey, nice to see you!", skin:0xe1a57c, shirt:0x735986, hair:0x603726, style:"cap", accessory:"pocket", height:1.025, pants:0x4a455e, blush:0xda9375},
+  {name:"Sam", greeting:"Good to see you!", skin:0x885037, shirt:0x64875f, hair:0x241b1b, style:"curls", accessory:"pin", height:1.035, pants:0x554b3d, blush:0x9c5b4d}
+];
 const stations = [
   { id:"cups", label:"Cups & plates", x:-4.55, z:.65, px:-5.63, pz:.65 },
-  { id:"ice", label:"Ice", x:-3.12, z:2.85, px:-3.12, pz:3.9 },
+  { id:"ice", label:"Ice dispenser", x:-3.84, z:2.85, px:-3.12, pz:3.9 },
   { id:"espresso", label:"Espresso", x:-.97, z:2.85, px:-.97, pz:3.9 },
   { id:"steam", label:"Steam", x:1.14, z:2.85, px:1.14, pz:3.9 },
   { id:"milk", label:"Cold milk", x:3.33, z:2.85, px:3.33, pz:3.9 },
@@ -139,7 +259,7 @@ const stations = [
   { id:"chocolate", label:"Chocolate", x:2.49, z:-.92, px:2.49, pz:-1.84 },
   { id:"discard", label:"Discard", x:4.49, z:-.92, px:4.49, pz:-1.84 },
 ];
-const spawn = {x:-2.87,z:.95};
+const spawn = {x:-2.62,z:.37};
 const interactDistance = .97;
 
 const palette = {
@@ -161,8 +281,8 @@ function mesh(parent, geometry, color, x, y, z, shadow=true) {
   return node;
 }
 const box = (p,x,y,z,w,h,d,c,s) => mesh(p,new T.BoxGeometry(w,h,d),c,x,y,z,s);
-const ball = (p,x,y,z,r,c) => mesh(p,new T.SphereGeometry(r,14,10),c,x,y,z);
-const tube = (p,x,y,z,top,bottom,h,c) => mesh(p,new T.CylinderGeometry(top,bottom,h,22),c,x,y,z);
+const ball = (p,x,y,z,r,c) => mesh(p,new T.SphereGeometry(r,12,8),c,x,y,z);
+const tube = (p,x,y,z,top,bottom,h,c) => mesh(p,new T.CylinderGeometry(top,bottom,h,16),c,x,y,z);
 function group(p,x=0,y=0,z=0) {
   const node = new T.Group();
   node.position.set(x,y,z);
@@ -215,6 +335,9 @@ function lamp(p,x,z) {
   tube(p,x,3.58,z,.116,.34,.27,palette.sageDark);
   const glow=new T.MeshStandardMaterial({color:0xffd989,emissive:0xffb55a,emissiveIntensity:1.45});
   ball(p,x,3.43,z,.143,glow);
+  const pool=new T.PointLight(0xffbd78,5,3.6,2);
+  pool.position.set(x,3.32,z);
+  p.add(pool);
 }
 function backdrop(scene) {
   box(scene,0,-.18,-.6,13,.28,11,0x614332,false);
@@ -259,6 +382,7 @@ function backdrop(scene) {
   for(const x of [-1.92,2.12]) box(scene,x,.033,1.04,.035,.015,1.25,0xb69566,false);
 }
 function equipment(scene) {
+  const targets=[];
   cabinet(scene,0,-1.84,10.8,1.28,palette.wood);
   box(scene,0,.39,-2.51,10.61,.69,.065,0x875330);
   for(let i=0;i<13;i++) box(scene,-4.98+i*.82,.39,-2.551,.056,.68,.015,0xb9864e,false);
@@ -269,33 +393,43 @@ function equipment(scene) {
   const glass=new T.MeshStandardMaterial({color:0xc9edda,transparent:true,opacity:.22,roughness:.22,depthWrite:false});
   for(const station of stations){
     const p=group(scene,station.px,1.1,station.pz);
+    p.userData.station=station.id;
+    targets.push(p);
     switch(station.id){
       case "cups":
         for(let i=0;i<3;i++){mug(p,-.11,0,-.51+i*.24,0xffefd0,.8);tube(p,.18,.045,-.44+i*.25,.09,.063,.09,0x8bb6a3);}
         for(let i=0;i<4;i++) tube(p,0,.02+i*.032,.43,.218,.202,.025,0xffe4bf);
         break;
       case "ice":
-        box(p,0,.12,0,1.26,.24,.73,steel);
-        box(p,0,.25,0,1.06,.04,.61,0x80a6aa);
-        for(let i=0;i<8;i++) box(p,(i%4-.45*3)*.23,.28,(i>3?.14:-.13),.19,.15,.18,i%2?0xa3d4da:0xd5eff1).rotation.y=i*.29;
+        box(p,0,.085,0,1.26,.17,.77,steel);
+        for(const x of [-.53,.53])box(p,x,.37,0,.16,.57,.72,steel);
+        box(p,0,.37,-.18,.91,.56,.15,0x375658);
+        box(p,0,.18,.105,.90,.04,.48,0x8caaab);
+        for(let i=0;i<6;i++) box(p,(i%3-1)*.18,.22+(i>2?.08:0),.16,.13,.10,.13,i%2?0x9adee5:0xd5eff1).rotation.y=i*.29;
+        box(p,0,.67,0,1.22,.26,.76,0x617c78);
+        box(p,0,.525,.15,.25,.11,.21,0x3a4948);
+        box(p,.45,.68,.394,.14,.08,.025,0x9ce2de);
         break;
       case "espresso":
-        box(p,0,.33,.03,1.48,.66,.68,0x637367);
-        box(p,0,.34,-.33,1.51,.53,.13,steel);
-        box(p,0,.33,-.406,1.18,.29,.038,0x362c27);
-        box(p,0,.035,-.4,1.43,.07,.33,steel);
-        for(const x of [-.4,.04,.46]){
-          tube(p,x,.52,-.42,.057,.057,.073,0xd2ad77).rotation.x=Math.PI/2;
-          tube(p,x,.205,-.45,.064,.057,.22,steel);
+        box(p,0,.07,0,1.51,.14,.84,steel);
+        box(p,0,.32,-.24,1.46,.60,.27,0x4b5147);
+        for(const x of [-.68,.68])box(p,x,.31,0,.15,.6,.75,0x647568);
+        box(p,0,.53,0,1.49,.24,.81,0xa8aca2);
+        box(p,0,.515,.419,1.07,.11,.028,0x363a34);
+        for(const x of [-.39,0,.39]){
+          tube(p,x,.525,.445,.036,.036,.035,0xd8b479).rotation.x=Math.PI/2;
+          tube(p,x,.367,.242,.072,.068,.126,steel);
+          box(p,x,.34,.344,.05,.047,.203,0x382923);
         }
-        for(const x of [-.36,0,.36]) mug(p,x,.67,0,0xffe7bf,.8);
+        for(const x of [-.37,.37])mug(p,x,.145,.24,0xffe7bf,.70);
+        for(const x of [-.36,0,.36])mug(p,x,.65,0,0xffe7bf,.75);
         break;
       case "steam":
         box(p,0,.21,.08,1.12,.42,.62,0xb58d63);
         box(p,0,.26,-.25,1.05,.29,.08,steel);
-        tube(p,-.31,.21,-.36,.024,.024,.38,0xc9c4b6).rotation.z=.38;
-        tube(p,.27,.155,-.26,.13,.11,.3,0xc8ccc7);
-        ring(p,.38,.17,-.26,.079,.018,0xa8a5a0);
+        tube(p,-.31,.26,.35,.024,.024,.38,0xc9c4b6).rotation.z=.38;
+        tube(p,.27,.215,.32,.13,.11,.3,0xc8ccc7);
+        ring(p,.38,.225,.32,.079,.018,0xa8a5a0);
         break;
       case "milk":
         box(p,0,.14,0,1.18,.28,.64,0x59776d);
@@ -347,41 +481,74 @@ function equipment(scene) {
   }
   plant(scene,-5.04,1.1,-1.86,.83);
   plant(scene,5.12,1.1,-2,.82);
+  return targets;
 }
-function person(scene,x,z,worker) {
+function shirtBody(parent,color) {
+  // A continuous profile keeps the front and back free of overlapping panels.
+  const outline=[
+    [0,.48],[.135,.48],[.19,.51],[.207,.59],[.205,.72],
+    [.229,.87],[.249,.98],[.225,1.055],[.165,1.109],[.097,1.126],[0,1.126],
+  ].map(([radius,height])=>new T.Vector2(radius,height));
+  const body=mesh(parent,new T.LatheGeometry(outline,24),color,0,0,0);
+  body.scale.z=.76;
+}
+
+function apron(parent) {
+  const fabric=new T.Shape();
+  fabric.moveTo(-.116,1.045);
+  fabric.lineTo(.116,1.045);
+  fabric.quadraticCurveTo(.127,.85,.211,.741);
+  fabric.lineTo(.214,.475);
+  fabric.quadraticCurveTo(.213,.435,.171,.43);
+  fabric.lineTo(-.171,.43);
+  fabric.quadraticCurveTo(-.213,.435,-.214,.475);
+  fabric.lineTo(-.211,.741);
+  fabric.quadraticCurveTo(-.127,.85,-.116,1.045);
+  const panel=new T.ExtrudeGeometry(fabric,{depth:.018,bevelEnabled:false,curveSegments:6});
+  mesh(parent,panel,palette.sage,0,0,.176);
+  for(const sign of [-1,1]){
+    box(parent,sign*.1,1.058,.144,.042,.156,.035,palette.sageDark).rotation.x=-.53;
+  }
+  box(parent,0,.727,.191,.42,.034,.014,palette.sageDark);
+  box(parent,.037,.562,.194,.212,.132,.02,0x7e8c5d);
+  box(parent,.055,.932,.196,.104,.05,.013,0xe8bb78);
+}
+
+function person(scene,x,z,customer) {
+  const worker=!customer;
   const p=group(scene,x,0,z);
-  const skin=worker?0xd89b70:0xe5a67e;
-  const shirt=worker?0xf6d9a8:0xb56a57;
-  const hair=worker?0x4b2a22:0x6a3528;
+  p.scale.setScalar(customer?.height ?? 1.035);
+  const skin=customer?.skin ?? 0xd89b70;
+  const shirt=customer?.shirt ?? 0xf6d9a8;
+  const hair=customer?.hair ?? 0x4b2a22;
   const legs=[];
   for(const sign of [-1,1]){
     const leg=group(p,sign*.105,.54,0);
-    box(leg,0,-.2,0,.145,.42,.155,worker?0x3e4235:0x655850);
+    box(leg,0,-.2,0,.145,.42,.155,customer?.pants ?? 0x3e4235);
     box(leg,0,-.432,.045,.159,.13,.245,0x382923);
     legs.push(leg);
   }
-  const torso=ball(p,0,.84,0,.34,shirt);
-  torso.scale.set(.82,1.03,.57);
-  const front=ball(p,0,.81,.135,.262,worker?palette.sage:shirt);
-  front.scale.set(.8,1.04,.26);
+  shirtBody(p,shirt);
+  if(worker)apron(p);
   const arms=[];
   for(const sign of [-1,1]){
-    const arm=group(p,sign*.268,1.04,0);
-    arm.rotation.z=sign*.13;
-    const sleeve=ball(arm,0,-.17,0,.12,shirt);
-    sleeve.scale.set(.7,1.66,.82);
-    ball(arm,0,-.345,0,.077,skin);
+    const arm=group(p,sign*.227,1.015,0);
+    arm.rotation.z=sign*.19;
+    const sleeve=ball(arm,0,-.128,0,.118,shirt);
+    sleeve.scale.set(.77,1.68,.86);
+    ball(arm,0,-.319,0,.066,skin);
     arms.push(arm);
-    if(worker) box(p,sign*.115,1.027,.144,.038,.2,.036,palette.sageDark).rotation.z=-sign*.13;
   }
-  tube(p,0,1.15,0,.085,.10,.20,skin);
+  tube(p,0,1.147,0,.079,.094,.16,skin);
   const head=group(p,0,1.40,0);
-  ball(head,0,.067,-.044,.25,hair).scale.set(1.03,1.04,.94);
+  const backHair=ball(head,0,.067,-.044,.25,hair);
+  backHair.scale.set(1.03,1.04,.94);
   ball(head,0,0,.035,.222,skin).scale.set(.94,1.06,.85);
   for(const sign of [-1,1]){
     ball(head,sign*.205,-.01,.025,.059,skin);
-    ball(head,sign*.083,.015,.205,.023,0x31231d);
-    ball(head,sign*.119,-.052,.187,.036,0xd98769).scale.set(1,.68,.28);
+    const eyeWidth=customer?.style==="curls"?.027:.022;
+    ball(head,sign*.083,.018,.205,eyeWidth,0x31231d).scale.y=1.08;
+    ball(head,sign*.119,-.052,.184,.032,customer?.blush ?? 0xd98769).scale.set(1,.64,.36);
   }
   const fringe=ball(head,-.056,.152,.151,.157,hair);
   fringe.scale.set(1.19,.44,.62);
@@ -391,11 +558,48 @@ function person(scene,x,z,worker) {
   if(worker){
     ball(head,.001,.305,-.08,.132,hair);
     ring(head,0,.258,-.078,.105,.028,0xe8c497).rotation.x=Math.PI/2;
-    box(p,.09,.91,.198,.103,.05,.012,0xe8bb78);
   }else{
-    for(const sign of [-1,1]) ball(head,sign*.19,-.038,-.067,.156,hair).scale.set(.67,1.5,.78);
+    if(customer.style==="bun") ball(head,.05,.27,-.16,.124,hair);
+    if(customer.style==="bob"){
+      for(const sign of [-1,1]) ball(head,sign*.19,-.038,-.067,.156,hair).scale.set(.67,1.5,.78);
+    }
+    if(customer.style==="side") fringe.scale.set(1.35,.55,.65);
+    if(customer.style==="cap"){
+      backHair.scale.set(.99,.83,.93);
+      fringe.position.set(-.056,.106,.154);
+      fringe.scale.set(.96,.34,.63);
+      ball(head,0,.217,-.032,.254,0xb47b4e).scale.set(1,.57,1);
+      ball(head,0,.191,.136,.179,0xa96842).scale.set(1.13,.123,.87);
+    }
+    if(customer.style==="curls"){
+      for(let i=0;i<8;i++) ball(head,Math.cos(i*.785)*.19,.19+(i%2)*.045,Math.sin(i*.785)*.17,.10,hair);
+    }
+    if(customer.accessory==="earrings"){
+      for(const sign of [-1,1]){
+        const hoop=ring(head,sign*.222,-.066,.058,.023,.007,0xf2bc61);
+        hoop.rotation.y=sign*.23;
+      }
+    }
+    if(customer.accessory==="glasses"){
+      for(const sign of [-1,1]) ring(head,sign*.083,.017,.218,.049,.009,0x332e2e);
+      box(head,0,.02,.22,.071,.014,.013,0x332e2e);
+    }
+    if(customer.accessory==="scarf"){
+      const wrap=ball(p,0,1.127,0,.125,0x7a3e42);
+      wrap.scale.set(1,.46,.97);
+      const fold=ball(p,.034,1.092,.103,.075,0x7a3e42);
+      fold.scale.set(.87,.68,.53);
+      fold.rotation.z=-.25;
+    }
+    if(customer.accessory==="pocket"){
+      const pocket=box(p,.09,.921,.163,.105,.083,.016,0x91739d);
+      pocket.rotation.y=.26;
+      const trim=box(p,.09,.964,.168,.108,.017,.012,0xc8abc9);
+      trim.rotation.y=.26;
+    }
+    if(customer.accessory==="pin") ball(p,-.093,.974,.173,.031,0xffd271).scale.z=.4;
   }
-  const hold=group(p,.31,.93,.35);
+  const hold=group(p,.294,.925,.334);
   return {p,legs,arms,head,hold};
 }
 function clearModel(p) {
@@ -405,14 +609,14 @@ function clearModel(p) {
   }
 }
 
-function createWorld(container,labelContainer) {
+function createWorld(container,labelContainer,onStation) {
   const scene=new T.Scene();
   scene.background=new T.Color(0x714830);
   const camera=new T.OrthographicCamera(-8,8,5,-5,.1,70);
-  camera.position.set(4.4,10.6,15.5);
-  camera.lookAt(0,1.02,-.47);
+  camera.position.set(2.1,8.85,15.7);
+  camera.lookAt(0,1.22,-.55);
   const renderer=new T.WebGLRenderer({antialias:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.4));
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=T.PCFSoftShadowMap;
   renderer.outputColorSpace=T.SRGBColorSpace;
@@ -433,47 +637,81 @@ function createWorld(container,labelContainer) {
   bounce.position.set(3,4,9);
   scene.add(bounce);
   backdrop(scene);
-  equipment(scene);
-  const player=person(scene,spawn.x,spawn.z,true);
+  const targets=equipment(scene);
+  renderer.shadowMap.autoUpdate=false;
+  renderer.shadowMap.needsUpdate=true;
+  const player=person(scene,spawn.x,spawn.z);
   player.p.rotation.y=.4;
-  const guest=person(scene,.31,-3.28,false);
-  guest.p.scale.setScalar(1.17);
+  const guests=lineup.map(customer=>person(scene,0,0,customer));
+  for(const character of [player,...guests]){
+    character.p.traverse(node=>{node.castShadow=false;});
+    const contact=new T.MeshBasicMaterial({color:0x482916,transparent:true,opacity:.25,depthWrite:false});
+    mesh(character.p,new T.CircleGeometry(.32,16),contact,0,.006,0,false).rotation.x=-Math.PI/2;
+  }
+  const queue=[[.31,-3.73],[1.46,-4.12],[2.55,-4.6]];
+  const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
+  const ray=new T.Raycaster(), pointer=new T.Vector2();
+  renderer.domElement.addEventListener("click",event=>{
+    const bounds=renderer.domElement.getBoundingClientRect();
+    pointer.set(2*(event.clientX-bounds.left)/bounds.width-1,1-2*(event.clientY-bounds.top)/bounds.height);
+    ray.setFromCamera(pointer,camera);
+    let node=ray.intersectObjects(targets,true)[0]?.object;
+    while(node&&!node.userData.station)node=node.parent;
+    if(node)onStation(node.userData.station);
+  });
   const stationMarkers=new Map();
+  const shortLabels={cups:"Cups",ice:"Ice",milk:"Milk",pastry:"Pastry",chocolate:"Choc."};
   for(const station of stations){
-    const label=document.createElement("span");
+    const label=document.createElement("button");
+    label.type="button";
+    label.addEventListener("click",()=>onStation(station.id));
     label.className="station-label";
     label.textContent=station.label;
+    label.setAttribute("aria-label",station.label);
+    if(shortLabels[station.id])label.dataset.short=shortLabels[station.id];
     labelContainer.append(label);
     const marker=ring(scene,station.x,.054,station.z,.31,.027,0xf0d5a5);
     marker.rotation.x=-Math.PI/2;
     marker.receiveShadow=false;
     stationMarkers.set(station.id,{label,marker});
   }
-  let reactAt=-100, happy=true, size={width:0,height:0};
+  let queueOrder=0, reactAt=-100, happy=true, size={width:0,height:0};
+  let needsDraw=true, wasMoving=false, iceAt=-100, iceCubes=[];
+  function resetQueue(order){
+    queueOrder=order;
+    reactAt=-100;
+    needsDraw=true;
+  }
   const spot=new T.Vector3();
   function resize(){
     size={width:container.clientWidth,height:container.clientHeight};
     if(!size.width||!size.height)return;
     const aspect=size.width/size.height;
-    const halfHeight=Math.max(4.75,7.05/aspect);
+    const halfHeight=Math.max(4.25,6.55/aspect);
     camera.left=-halfHeight*aspect;
     camera.right=-camera.left;
     camera.top=halfHeight;
     camera.bottom=-halfHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(size.width,size.height,false);
+    needsDraw=true;
+    const labelHeights={pastry:2.03,espresso:2.06,ice:2.04,serve:1.12,chocolate:1.21};
     for(const station of stations){
-      spot.set(station.px,station.id==="pastry"?2.03:station.id==="espresso"?2.06:1.7,station.pz).project(camera);
+      spot.set(station.px,labelHeights[station.id]??1.49,station.pz).project(camera);
       const {label}=stationMarkers.get(station.id);
-      label.style.left=(size.width*(spot.x*.5+.5))+"px";
+      const halfWidth=label.offsetWidth/2+5;
+      label.style.left=Math.max(halfWidth,Math.min(size.width-halfWidth,size.width*(spot.x*.5+.5)))+"px";
       label.style.top=(size.height*(-spot.y*.5+.5))+"px";
     }
   }
   new ResizeObserver(resize).observe(container);
   resize();
 
-  function setCarry(recipe, completed, mistake) {
+  function setCarry(recipe, completed) {
+    needsDraw=true;
     clearModel(player.hold);
+    iceCubes=[];
+    iceAt=-100;
     if(!completed||!recipe)return;
     const prepared=new Set(recipe.steps.slice(0,completed).map(([id])=>id));
     if(recipe.vessel==="plate"){
@@ -484,7 +722,14 @@ function createWorld(container,labelContainer) {
       tube(player.hold,0,.085,0,.093,.067,.23,translucent);
       if(prepared.has("milk"))tube(player.hold,0,.092,0,.085,.065,.18,0xc8996c);
       else if(prepared.has("espresso"))tube(player.hold,0,.025,0,.077,.06,.10,0x794028);
-      if(prepared.has("ice")) for(const [x,z] of [[-.037,.016],[.037,.021],[0,-.036]]) box(player.hold,x,prepared.has("milk")?.163:.11,z,.048,.054,.048,0xb5e4e5);
+      if(prepared.has("ice")){
+        iceCubes=[[-.037,.016],[.037,.021],[0,-.036]].map(([x,z])=>{
+          const height=prepared.has("milk")?.163:.11;
+          const cube=box(player.hold,x,height,z,.048,.054,.048,0xb5e4e5);
+          cube.userData.height=height;
+          return cube;
+        });
+      }
       if(prepared.has("milk")) tube(player.hold,.032,.217,0,.013,.013,.15,0x496d50).rotation.z=.18;
     }else{
       mug(player.hold,0,-.035,0,0xffc9a0,.95);
@@ -494,9 +739,10 @@ function createWorld(container,labelContainer) {
         for(const x of [-.025,.025])ball(player.hold,x,.173,0,.029,0xffedcf).scale.set(1,.13,.87);
       }
     }
-    if(mistake)ball(player.hold,0,.26,0,.048,0xdd6450);
+
   }
   function indicate(near,next){
+    needsDraw=true;
     for(const [id,{label,marker}] of stationMarkers){
       label.classList.toggle("near",id===near);
       label.classList.toggle("next",id===next);
@@ -504,8 +750,12 @@ function createWorld(container,labelContainer) {
       marker.material=material(id===near?0xffe19f:id===next?0xbad67d:0xf0d5a5);
     }
   }
-  function react(correct){reactAt=performance.now()/1000;happy=correct;}
+  function react(order,correct){queueOrder=order;reactAt=performance.now()/1000;happy=correct;}
+  function dropIce(){iceAt=reducedMotion.matches?-100:performance.now()/1000;}
   function draw(time,x,z,direction,moving){
+    if(!needsDraw&&!moving&&!wasMoving&&reactAt<0&&iceAt<0)return;
+    needsDraw=false;
+    wasMoving=moving;
     player.p.position.set(x,0,z);
     player.p.rotation.y=direction;
     const swing=moving?Math.sin(time*13)*.52:0;
@@ -514,33 +764,83 @@ function createWorld(container,labelContainer) {
     player.arms[0].rotation.x=-swing*.7;
     player.arms[1].rotation.x=player.hold.children.length?-1.02:swing*.7;
     player.head.position.y=1.4+(moving?Math.abs(swing)*.055:0);
-    const since=time-reactAt;
-    guest.p.position.x=.31+(since<.84?Math.sin(since*Math.PI/.84)*.16:0);
-    guest.arms[0].rotation.x=since<1.1&&happy?-1.6-Math.sin(time*15)*.28:0;
-    guest.head.rotation.z=since<1.1?(happy?.16:Math.sin(time*13)*.22):Math.sin(time*1.65)*.035;
+    const since=reactAt<0 ? -1 : Math.max(0,time-reactAt);
+    const advancing=since>=0;
+    const walk=reducedMotion.matches?Number(advancing):Math.min(1,Math.max(0,(since-.32)/.58));
+    guests.forEach((guest,index)=>{
+      const slot=index-queueOrder;
+      const leaving=slot===0&&advancing;
+      guest.p.visible=slot>=0&&slot<queue.length&&(!leaving||walk<1);
+      if(!guest.p.visible)return;
+      const [qx,qz]=queue[slot];
+      const [tx,tz]=leaving?[-3.7,-3.67]:queue[Math.max(0,slot-1)];
+      guest.p.position.set(qx+(tx-qx)*walk,Math.sin(walk*Math.PI)*.09,qz+(tz-qz)*walk);
+      guest.p.rotation.y=leaving?-walk*1.35:0;
+      const stride=walk>0&&walk<1?Math.sin(time*26)*.42:0;
+      guest.legs[0].rotation.x=stride;
+      guest.legs[1].rotation.x=-stride;
+      guest.arms[0].rotation.z=leaving&&happy&&since<.38?-.38:-.19;
+      guest.arms[0].rotation.x=leaving&&happy&&since<.38?-1.46-Math.sin(time*17)*.16:-stride*.64;
+      guest.arms[1].rotation.x=stride*.64;
+      guest.head.rotation.z=leaving&&since<.38?(happy?.16:-.17):Math.sin(time*1.65+index)*.032;
+    });
+    iceCubes.forEach((cube,index)=>{
+      const drop=Math.min(1,Math.max(0,(time-iceAt-index*.078)/.36));
+      cube.position.y=cube.userData.height+.72*(1-drop*drop);
+      cube.rotation.set((1-drop)*2.7,index*.6,(1-drop)*1.8);
+    });
+    if(iceAt>=0&&time-iceAt>=.52)iceAt=-100;
     renderer.render(scene,camera);
   }
-  return {setCarry, indicate, react, draw};
+  return {setCarry, indicate, resetQueue, react, dropIce, draw};
 }
 
-return {createWorld, spawn, stations, interactDistance};})(three);
-const {createWorld, spawn, stations, interactDistance}=gameWorld;
+return {createWorld, spawn, stations, interactDistance, lineup};})(three);
+const {createWorld, spawn, stations, interactDistance, lineup}=gameWorld;
 
 const byId = id => document.getElementById(id);
 const stateUrl = /^\/shift\/\d+$/.test(location.pathname) ? location.pathname + "/state" : null;
 const scoreKey = "cafe-rush-3d-demo-history";
 const directionKeys = new Set(["w","a","s","d","ArrowUp","ArrowLeft","ArrowDown","ArrowRight"]);
-const drinkStations = new Set(["ice","espresso","steam","milk","chocolate"]);
-const foodStations = new Set(["pastry","oven"]);
 const stationById = Object.fromEntries(stations.map(station => [station.id,station]));
-const newShift = () => ({order:0,progress:0,score:0,mistake:false,revision:0,finished:false});
+function preference(key,value){
+  try {
+    if(value!==undefined)localStorage.setItem("cafe-rush-"+key,value);
+    return localStorage.getItem("cafe-rush-"+key);
+  }catch{return null;}
+}
+const newShift = () => ({order:0,progress:0,score:0,revision:0,finished:false,tutorial:!history().length});
+let hints=preference("hints")!=="off", muted=preference("sound")==="off", audio;
+function prepareAudio(){
+  if(muted)return;
+  try {
+    audio??=new AudioContext();
+    if(audio.state==="suspended")audio.resume().catch(()=>{});
+  }catch{}
+}
+function clink(){
+  if(muted||audio?.state!=="running")return;
+  for(const [delay,frequency] of [[.29,1730],[.38,2350],[.46,1940]]){
+    const start=audio.currentTime+delay;
+    const tone=audio.createOscillator(), gain=audio.createGain();
+    tone.type="triangle";
+    tone.frequency.setValueAtTime(frequency,start);
+    tone.frequency.exponentialRampToValueAtTime(frequency*.73,start+.07);
+    gain.gain.setValueAtTime(.038,start);
+    gain.gain.exponentialRampToValueAtTime(.001,start+.085);
+    tone.connect(gain).connect(audio.destination);
+    tone.start(start);
+    tone.stop(start+.09);
+    tone.onended=()=>{tone.disconnect();gain.disconnect();};
+  }
+}
 const keys = new Set();
 const floor = byId("floor");
 const action = byId("action");
 const speech = byId("speech");
 const feedback = byId("feedback");
 let world, menu, state, nearby;
-let started = Boolean(stateUrl), busy = false, ending = false, historySaved = true, lastFrame = 0, hideFeedback;
+let started = Boolean(stateUrl), busy = false, ending = false, historySaved = true, lastFrame = 0, lastRender = 0, hideFeedback;
 let x = spawn.x, z = spawn.z, facing = .4, previousX, previousZ;
 
 function history() {
@@ -551,8 +851,25 @@ function history() {
 }
 
 function saveDemo(score) {
-  try { localStorage.setItem(scoreKey,JSON.stringify([score,...history()].slice(0,10))); }
-  catch { historySaved = false; }
+  const scores=history();
+  const savedBest=localStorageBest();
+  const previousBest=Math.max(savedBest,...scores);
+  try {
+    localStorage.setItem(scoreKey,JSON.stringify([score,...scores].slice(0,10)));
+    localStorage.setItem(scoreKey+"-best",String(Math.max(score,previousBest)));
+    return previousBest>=0&&score>previousBest;
+  }catch{
+    historySaved=false;
+    return false;
+  }
+}
+
+function localStorageBest(){
+  try{
+    const value=localStorage.getItem(scoreKey+"-best");
+    const best=value===null?-1:Number(value);
+    return Number.isInteger(best)&&best>=0&&best<=100?best:-1;
+  }catch{return -1;}
 }
 
 function refreshScores(scroll = false) {
@@ -572,44 +889,44 @@ function refreshScores(scroll = false) {
 function say(message) {
   clearTimeout(hideFeedback);
   feedback.textContent=message;
+  byId("ticket-feedback").textContent=message;
   feedback.hidden=false;
-  hideFeedback=setTimeout(()=>{feedback.hidden=true;},3600);
+  hideFeedback=setTimeout(()=>{feedback.hidden=true;byId("ticket-feedback").textContent="";},3000);
 }
 
 function nextStation() {
   if(!started||state.finished)return null;
-  if(state.mistake)return "discard";
   return menu[state.order].steps[state.progress]?.[0] ?? "serve";
 }
 
 function offer(station) {
   if(!started||state.finished||!station)return "";
-  const recipe=menu[state.order];
-  if(station.id===nextStation()){
-    if(station.id==="discard")return "Discard and restart";
-    if(station.id==="serve")return "Serve order";
-    return recipe.steps[state.progress][1];
-  }
-  if(!state.progress)return "";
+  if(station.id===nextStation())return station.id==="serve"?"Serve order":menu[state.order].steps[state.progress][1];
   if(station.id==="discard")return "Discard and restart";
-  if(station.id==="serve")return "Serve early · 0 pts";
-  if(state.mistake)return "";
-  const compatible=recipe.vessel==="plate"?foodStations:drinkStations;
-  return compatible.has(station.id)?"Use "+station.label.toLowerCase()+" · wrong step":"";
+  if(station.id==="serve")return guided()?"Finish preparing the iced latte":"Serve early · 0 pts";
+  return "Use "+station.label.toLowerCase();
+}
+
+function guided(){
+  return state.tutorial&&state.order===0&&!state.finished;
 }
 
 function updatePrompt() {
   const label=offer(nearby);
-  const destination=stationById[nextStation()];
-  action.disabled=!label||busy;
-  action.textContent=label ? "E · "+label : (started&&!state.finished&&destination ? "Go to "+destination.label : "Move to a station");
+  const destination=guided()||hints?stationById[nextStation()]:null;
+  action.disabled=!label||busy||ending;
+  action.textContent=label?"E · "+label:"Choose a station";
   world.indicate(nearby?.id,destination?.id);
   floor.dataset.station=nearby?.id ?? "";
+  byId("hints").hidden=!started||state.finished||guided();
+  byId("hints").setAttribute("aria-pressed",hints);
+  byId("hints").textContent=hints?"Hints on":"Hints off";
+  byId("mute").setAttribute("aria-pressed",muted);
+  byId("mute").textContent=muted?"Sound muted":"Sound on";
 }
 
 function describeCarry(recipe) {
   if(!state.progress)return "Nothing";
-  if(state.mistake)return "Mistake · discard it";
   if(state.progress===recipe.steps.length)return recipe.name+" · ready";
   const last=recipe.steps[state.progress-1][0];
   if(last==="cups")return {cup:"Empty cup",cold:"Empty cold cup",plate:"Empty plate"}[recipe.vessel];
@@ -624,13 +941,17 @@ function render() {
   byId("score").textContent=state.score;
   byId("ticket-number").textContent=String(Math.min(state.order+1,menu.length)).padStart(2,"0")+" / "+menu.length;
   speech.hidden=!started||state.finished;
+  byId("step-progress").hidden=!started||state.finished;
   if(!started||state.finished){
     byId("item").textContent=state.finished?"Shift complete":"Ready for service";
     byId("steps").replaceChildren();
     byId("holding").textContent="Nothing";
-    world.setCarry(null,0,false);
+    world.setCarry(null,0);
     if(state.finished){
       byId("total").textContent=state.score+" / 100";
+      byId("completed").textContent=state.score/20+" / "+menu.length;
+      byId("accuracy").textContent=Math.round(state.score)+"%";
+      byId("personal-best").hidden=!state.personalBest;
       byId("save-note").textContent=stateUrl?"Score saved to your account.":historySaved?"Score saved in this browser.":"Browser storage is unavailable.";
       if(!ending)byId("finished").querySelector("h1").focus({preventScroll:true});
     }
@@ -640,51 +961,63 @@ function render() {
   const recipe=menu[state.order];
   byId("item").textContent=recipe.name;
   byId("ticket-icon").textContent={cup:"☕",cold:"🧊",plate:"🥐"}[recipe.vessel];
-  const message="I’d like "+(recipe.id==="espresso"||recipe.id==="iced"?"an ":"a ")+recipe.name.toLowerCase()+", please!";
-  if(speech.textContent!==message)speech.textContent=message;
-  byId("steps").replaceChildren(...[...recipe.steps.map(step=>step[1]),"Serve the order"].map((step,index)=>{
-    const row=document.createElement("li"), marker=document.createElement("span"), label=document.createElement("span");
-    marker.className="marker";
-    marker.textContent=index<state.progress?"✓":String(index+1)+".";
-    label.textContent=step;
-    row.classList.toggle("done",index<state.progress);
-    if(index===state.progress&&!state.mistake)row.setAttribute("aria-current","step");
-    row.append(marker,label);
-    return row;
-  }));
+  const customer=lineup[state.order];
+  const article=recipe.id==="espresso"||recipe.id==="iced"?"an ":"a ";
+  speech.textContent=customer.name+" · "+customer.greeting+" I’d like "+article+recipe.name.toLowerCase()+", please.";
+  const stepCount=recipe.steps.length+1;
+  const progress=byId("step-progress");
+  progress.max=stepCount;
+  progress.value=state.progress;
+  const row=document.createElement("li"), marker=document.createElement("span");
+  marker.className="marker";
+  marker.textContent="→";
+  row.setAttribute("aria-current","step");
+  row.append(marker,(state.progress+1)+" of "+stepCount+" · "+(recipe.steps[state.progress]?.[1]??"Serve the order"));
+  byId("steps").replaceChildren(row);
   byId("holding").textContent=describeCarry(recipe);
-  world.setCarry(recipe,state.progress,state.mistake);
+  world.setCarry(recipe,state.progress);
   updatePrompt();
 }
 
 function demoAction(station) {
   const recipe=menu[state.order];
   const next={...state,revision:state.revision+1,feedback:null};
-  if(station==="discard"){
+  if(station==="serve"&&guided()&&state.progress<recipe.steps.length){
+    next.feedback=(recipe.steps[state.progress][1])+" before serving the iced latte.";
+  }else if(station==="discard"){
     next.progress=0;
-    next.mistake=false;
     next.feedback="Order reset. Pick up a fresh cup or plate.";
   }else if(station==="serve"){
-    const correct=!state.mistake&&state.progress===recipe.steps.length;
+    const correct=state.progress===recipe.steps.length;
     next.order++;
     next.progress=0;
-    next.mistake=false;
     next.score+=correct?20:0;
     next.finished=next.order===menu.length;
     next.feedback=correct?"Perfect, thank you! +20 points":"That’s not quite right. +0 points";
-    if(next.finished)saveDemo(next.score);
+    if(next.finished)next.personalBest=saveDemo(next.score);
   }else if(station===recipe.steps[state.progress]?.[0]){
     next.progress++;
+    next.feedback="✓ "+recipe.steps[state.progress][1]+" complete.";
   }else{
-    next.mistake=true;
-    next.feedback="Wrong station. Discard the order to try again.";
+    next.feedback=stationById[station].label+" is for another step. "+(recipe.steps[state.progress]?.[1]??"Serve the order")+" next.";
   }
   return next;
 }
 
+function chooseStation(id){
+  if(!started||state.finished||busy||ending)return;
+  nearby=stationById[id];
+  x=nearby.x;
+  z=nearby.z;
+  facing=nearby.pz>nearby.z?0:nearby.pz<nearby.z?Math.PI:-Math.PI/2;
+  interact();
+}
+
 async function interact() {
-  if(busy||!offer(nearby))return;
+  if(busy||ending||!offer(nearby))return;
+  prepareAudio();
   const station=nearby.id;
+  const previous=state;
   busy=true;
   updatePrompt();
   try {
@@ -700,14 +1033,23 @@ async function interact() {
       if(!response.ok)throw new Error("Station request failed");
       next=await response.json();
     }else next=demoAction(station);
-    if(next.order!==state.order)world.react(next.score>state.score);
-    if(next.finished&&!state.finished){
+    if(next.order!==previous.order){
       ending=true;
-      setTimeout(()=>{ending=false;render();},850);
-    }
+      world.react(previous.order,next.score>previous.score);
+      if(next.feedback){
+        say(next.feedback);
+        speech.textContent=lineup[previous.order].name+" · "+(next.score>previous.score?"Thank you!":"I’ll try again next time.");
+      }
+      await new Promise(resolve=>setTimeout(resolve,925));
+      ending=false;
+      world.resetQueue(next.order);
+    }else if(next.feedback)say(next.feedback);
     state=next;
-    if(state.feedback)say(state.feedback);
     render();
+    if(station==="ice"&&next.order===previous.order&&next.progress===previous.progress+1){
+      world.dropIce();
+      clink();
+    }
     if(state.finished) refreshScores();
   } catch {
     say("Couldn't reach the café. Try the station again.");
@@ -731,8 +1073,11 @@ function begin() {
     form.submit();
     return;
   }
+  prepareAudio();
   started=true;
   state=newShift();
+  world.resetQueue(0);
+  byId("ticket-feedback").textContent="";
   historySaved=true;
   x=spawn.x;
   z=spawn.z;
@@ -767,13 +1112,17 @@ function frame(ms) {
     previousX=x;
     previousZ=z;
   }
-  world.draw(ms/1000,x,z,facing,Boolean(dx||dz));
+  // Keep input updates responsive while limiting the idle rendering workload.
+  if(dx||dz||ms-lastRender>=1000/32){
+    world.draw(ms/1000,x,z,facing,Boolean(dx||dz));
+    lastRender=ms;
+  }
   requestAnimationFrame(frame);
 }
 
 async function initialize() {
   try {
-    menu=[{"id": "espresso", "name": "Espresso", "vessel": "cup", "steps": [["cups", "Pick up a cup"], ["espresso", "Brew espresso"]]}, {"id": "latte", "name": "Hot Latte", "vessel": "cup", "steps": [["cups", "Pick up a cup"], ["espresso", "Brew espresso"], ["steam", "Steam milk"]]}, {"id": "iced", "name": "Iced Latte", "vessel": "cold", "steps": [["cups", "Pick up a cold cup"], ["ice", "Add ice"], ["espresso", "Brew espresso"], ["milk", "Add cold milk"]]}, {"id": "mocha", "name": "Hot Mocha", "vessel": "cup", "steps": [["cups", "Pick up a cup"], ["chocolate", "Add chocolate"], ["espresso", "Brew espresso"], ["steam", "Steam milk"]]}, {"id": "croissant", "name": "Croissant", "vessel": "plate", "steps": [["cups", "Pick up a plate"], ["pastry", "Pick up a croissant"], ["oven", "Warm it"]]}];
+    menu=JSON.parse(byId("menu-data").textContent);
     state=newShift();
     if(stateUrl){
       const response=await fetch(stateUrl);
@@ -785,9 +1134,10 @@ async function initialize() {
       byId("final-scores").href="/dashboard";
       byId("account-link").hidden=false;
     }
-    world=createWorld(byId("scene"),byId("labels"));
+    world=createWorld(byId("scene"),byId("labels"),chooseStation);
+    world.resetQueue(state.order);
     byId("welcome").querySelector("h1").textContent="Start your shift";
-    byId("welcome").querySelector("p").textContent="Walk to a station, then interact to prepare the customer's order.";
+    byId("welcome").querySelector("p").textContent="Choose a station, or walk over and interact, to prepare each order.";
     byId("start").disabled=false;
     render();
     refreshScores(true);
@@ -821,6 +1171,18 @@ for(const button of document.querySelectorAll("[data-key]")){
     button.addEventListener(name,()=>keys.delete(key));
 }
 action.addEventListener("click",interact);
+byId("hints").addEventListener("click",()=>{
+  hints=!hints;
+  preference("hints",hints?"on":"off");
+  updatePrompt();
+});
+byId("mute").addEventListener("click",()=>{
+  muted=!muted;
+  preference("sound",muted?"off":"on");
+  if(muted)audio?.suspend().catch(()=>{});
+  else prepareAudio();
+  updatePrompt();
+});
 byId("start").addEventListener("click",begin);
 byId("again").addEventListener("click",begin);
 window.addEventListener("hashchange",()=>refreshScores(true));

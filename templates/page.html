@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page|capitalize }} · Café Rush</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='cafe.css') }}">
+</head>
+<body>
+  <header>
+    <a class="brand" href="{{ url_for('home') }}">☕ Café Rush</a>
+    <nav aria-label="Main navigation">
+      {% if g.player %}
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('account') }}">Account</a>
+        <form method="post" action="{{ url_for('logout') }}">
+          <input type="hidden" name="csrf" value="{{ csrf() }}">
+          <button class="quiet">Sign out</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('login') }}">Sign in</a>
+        <a href="{{ url_for('register') }}">Sign up</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% for kind, message in get_flashed_messages(with_categories=true) %}
+      <p class="notice {{ kind }}" role="status">{{ message }}</p>
+    {% endfor %}
+
+    {% if page in ('login', 'register') %}
+      <section class="panel auth">
+        <h1>{{ 'Create an account' if page == 'register' else 'Welcome to Café Rush' }}</h1>
+        <p>Serve five café orders and beat your best score.</p>
+        <form method="post">
+          <input type="hidden" name="csrf" value="{{ csrf() }}">
+          {% if page == 'register' %}
+            <label>Display name <input name="display_name" maxlength="40" required></label>
+          {% endif %}
+          <label>Username <input name="username" autocomplete="username" maxlength="24" required></label>
+          <label>Password
+            <input type="password" name="password" maxlength="128" required
+                   autocomplete="{{ 'new-password' if page == 'register' else 'current-password' }}"
+                   {% if page == 'register' %}minlength="8"{% endif %}>
+          </label>
+          {% if page == 'register' %}<p>Use at least eight characters for your password.</p>{% endif %}
+          <button>{{ 'Sign up' if page == 'register' else 'Sign in' }}</button>
+        </form>
+      </section>
+    {% elif page == 'dashboard' %}
+      <section class="panel">
+        <h1>Welcome, {{ g.player.display_name }}</h1>
+        <p>Each correct order earns 20 points. Take your time with all five orders.</p>
+        <div class="stats">
+          <div><span>Rounds played</span><strong>{{ stats.total }}</strong></div>
+          <div><span>Best score</span><strong>{{ stats.best if stats.best is not none else '—' }}</strong></div>
+        </div>
+        <form method="post" action="{{ url_for('start_shift') }}">
+          <input type="hidden" name="csrf" value="{{ csrf() }}">
+          <button>Play or resume</button>
+          <button class="quiet" formaction="{{ url_for('start_round') }}">Classic game</button>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>Recent rounds</h2>
+        {% if recent %}
+          <ul class="history">
+            {% for result in recent %}
+              <li><a href="{{ url_for('round_page', round_id=result.id) }}">Round {{ result.id }}</a>
+                <strong>{{ result.score }} / 100</strong><small>{{ result.finished_at }} UTC</small></li>
+            {% endfor %}
+          </ul>
+        {% else %}<p>No rounds yet. Play your first round to start your history.</p>{% endif %}
+      </section>
+    {% elif page == 'round' %}
+      <div class="layout">
+        <section class="panel" aria-label="Order ticket">
+          {% if row.finished_at %}
+            <h1>Round complete</h1>
+            <p class="score">{{ row.score }} / {{ max_score }}</p>
+            <p>Your score is saved to your dashboard.</p>
+            <form method="post" action="{{ url_for('start_round') }}">
+              <input type="hidden" name="csrf" value="{{ csrf() }}">
+              <button>Play again</button>
+            </form>
+          {% else %}
+            <p class="progress">Order {{ row.step + 1 }} of {{ orders|length }}</p>
+            <h1>{{ orders[row.step] }}</h1>
+            {% if outcomes %}<p role="status">Last order {{ 'earned 20 points' if outcomes[-1].points else 'earned 0 points' }}.</p>{% endif %}
+            <form method="post">
+              <input type="hidden" name="csrf" value="{{ csrf() }}">
+              <input type="hidden" name="step" value="{{ row.step }}">
+              <fieldset>
+                <legend>Choose ingredients</legend>
+                {% for ingredient in ingredients %}
+                  <label class="ingredient"><input type="checkbox" name="ingredient" value="{{ ingredient }}"> {{ ingredient|capitalize }}</label>
+                {% endfor %}
+              </fieldset>
+              <button>Serve drink</button>
+            </form>
+          {% endif %}
+        </section>
+        <aside class="panel guide">
+          {% if row.finished_at %}
+            <h2>Order results</h2>
+            <ol>{% for result in outcomes %}<li>{{ result.order }} · {{ result.points }} points</li>{% endfor %}</ol>
+            <a href="{{ url_for('dashboard') }}">View dashboard</a>
+          {% else %}
+            <h2>Recipe card</h2>
+            <dl>{% for name, items in recipes.items() %}<dt>{{ name }}</dt><dd>{{ items|join(', ') }}</dd>{% endfor %}</dl>
+            <p>Score so far <strong>{{ row.score }}</strong></p>
+          {% endif %}
+        </aside>
+      </div>
+    {% elif page == 'account' %}
+      <h1>Account settings</h1>
+      <div class="layout">
+        <section class="panel">
+          <h2>Display name</h2>
+          <form method="post" action="{{ url_for('change_name') }}">
+            <input type="hidden" name="csrf" value="{{ csrf() }}">
+            <label>Display name <input name="display_name" value="{{ g.player.display_name }}" maxlength="40" required></label>
+            <button>Save display name</button>
+          </form>
+        </section>
+        <section class="panel">
+          <h2>Password</h2>
+          <p>Changing your password signs you out on every device.</p>
+          <form method="post" action="{{ url_for('change_password') }}">
+            <input type="hidden" name="csrf" value="{{ csrf() }}">
+            <label>Current password <input name="current_password" type="password" autocomplete="current-password" required></label>
+            <label>New password <input name="new_password" type="password" autocomplete="new-password" minlength="8" required></label>
+            <label>Confirm password <input name="confirm_password" type="password" autocomplete="new-password" minlength="8" required></label>
+            <button>Change password</button>
+          </form>
+        </section>
+      </div>
+    {% else %}
+      <section class="panel"><h1>{{ error }}</h1><a href="{{ url_for('home') }}">Go back to Café Rush</a></section>
+    {% endif %}
+  </main>
+</body>
+</html>
